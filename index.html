@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf3ff">
+  <meta name="description" content="日付と気分から、毎日のかけらを見つける日誌。DAYTRACEは記録をあなたの端末だけに保存します。">
+  <title>DAYTRACE — 今日のかけらを残そう</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="DAYTRACE ホーム">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 24c6-15 13-15 19-3 3 7 6 8 8 3"/><path d="M7 30c7-9 11-9 16-1 3 4 7 3 11-2"/><circle cx="11" cy="14" r="3"/></svg></span>
+      <span>DAYTRACE<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="topnav" aria-label="メインナビゲーション">
+      <a class="nav-link active" href="#diary">日誌</a>
+      <a class="nav-link" href="#rhythm">気分のリズム</a>
+    </nav>
+    <button class="button button-dark top-write" id="jumpToForm" type="button"><span aria-hidden="true">＋</span> 今日を書く</button>
+  </header>
+
+  <main id="top">
+    <section class="welcome" aria-labelledby="heroTitle">
+      <div class="welcome-copy">
+        <div class="date-line"><span class="today-dot"></span><span id="todayLabel"></span></div>
+        <h1 id="heroTitle">今日はどんな<br>かけらがあった？</h1>
+        <p>うれしかったことも、なんでもない瞬間も。<br>日付と気分に重ねて、今日を残そう。</p>
+        <button class="button button-bright" id="heroWrite" type="button">今日のページをひらく <span aria-hidden="true">↗</span></button>
+        <div class="privacy-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.8c0 3.7-2.5 6.1-6 7.7-3.5-1.6-6-4-6-7.7V5l6-2.5Z"/><path d="m7 10 2 2 4-4"/></svg>記録はこの端末にだけ保存されます</div>
+      </div>
+      <div class="hero-art" aria-label="日々の気分を色の道でたどるイラスト" role="img">
+        <svg class="art-lines" viewBox="0 0 560 365" fill="none" aria-hidden="true">
+          <path d="M52 235c48-119 84-129 119-68s56 123 101 85 53-141 117-134 80 105 120 76" stroke="#2349E8" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>
+          <path d="M33 270c54-62 93-53 133-15s77 76 111 40 59-92 101-80 81 56 112 30" stroke="#FF8B70" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
+          <path d="M74 185c48-42 76-28 104 4s55 50 86 28 50-67 83-55 59 39 84 27" stroke="#A4D64E" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
+          <path d="M99 80c5 11 17 21 29 25-12 4-24 14-29 25-5-11-17-21-29-25 12-4 24-14 29-25Z" fill="#FFCB53"/><path d="M451 200c4 8 12 15 20 18-8 3-16 10-20 18-4-8-12-15-20-18 8-3 16-10 20-18Z" fill="#2349E8"/>
+          <circle cx="168" cy="166" r="14" fill="#FFCB53" stroke="#21242E" stroke-width="2"/><circle cx="273" cy="252" r="13" fill="#A4D64E" stroke="#21242E" stroke-width="2"/><circle cx="393" cy="135" r="16" fill="#FF8B70" stroke="#21242E" stroke-width="2"/>
+          <g transform="translate(209 46) rotate(-8)"><rect width="151" height="188" rx="17" fill="white" stroke="#21242E" stroke-width="2.5"/><rect x="16" y="17" width="119" height="53" rx="11" fill="#EAF0FF"/><path d="M32 39h43M32 49h77" stroke="#2349E8" stroke-width="3" stroke-linecap="round"/><circle cx="117" cy="34" r="8" fill="#A4D64E"/><path d="M22 93h95M22 109h79M22 125h92" stroke="#CFD7E8" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="152" r="7" fill="#FF8B70"/><circle cx="59" cy="152" r="7" fill="#FFCB53"/><circle cx="86" cy="152" r="7" fill="#A4D64E"/><circle cx="113" cy="152" r="7" fill="#2349E8"/></g>
+          <g transform="translate(366 216) rotate(10)"><rect width="106" height="67" rx="14" fill="#FFCB53" stroke="#21242E" stroke-width="2.5"/><path d="M18 20h69M18 34h50M18 48h58" stroke="#21242E" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+        <div class="art-caption"><span class="caption-spark">✳</span><span>気分もできごとも、<br>ぜんぶ今日の一部。</span></div>
+        <span class="art-label label-top">little by little</span><span class="art-label label-bottom">DAY 01 — ∞</span>
+      </div>
+      <div class="hero-stats" aria-label="日誌の概要"><div><strong id="entryCount">0</strong><span>のこした日</span></div><span class="stat-divider"></span><div><strong id="streakCount">0</strong><span>日つづいた</span></div><span class="stat-spark" aria-hidden="true">✳</span></div>
+    </section>
+
+    <section class="rhythm-section" id="rhythm" aria-labelledby="rhythmTitle">
+      <div class="section-heading"><div><h2 id="rhythmTitle">わたしの気分のリズム</h2><p>気分の色で、最近の日々を見てみよう。</p></div><div class="mood-legend" aria-label="気分の色"><span><i class="mood-color color-great"></i>最高</span><span><i class="mood-color color-good"></i>いい感じ</span><span><i class="mood-color color-calm"></i>ふつう</span><span><i class="mood-color color-low"></i>いまいち</span><span><i class="mood-color color-hard"></i>しんどい</span></div></div>
+      <div class="rhythm-board"><div class="rhythm-months" id="rhythmMonths" aria-hidden="true"></div><div class="rhythm-grid" id="rhythmGrid" role="group" aria-label="過去42日間の気分"></div><div class="rhythm-foot"><span id="rhythmRange"></span><button class="text-button" id="clearMoodFilter" type="button">すべての日を見る <span aria-hidden="true">↗</span></button></div></div>
+    </section>
+
+    <section class="diary-section" id="diary" aria-labelledby="diaryTitle">
+      <div class="diary-heading"><div><h2 id="diaryTitle">日々のページ</h2><p>思い出は、あとから自分を照らす。</p></div><button class="button button-outline" id="addEntry" type="button">＋ 日記を書く</button></div>
+      <div class="toolbar">
+        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="sr-only">日記を検索</span><input id="searchInput" type="search" placeholder="できごとや気分で検索" autocomplete="off"></label>
+        <label class="select-wrap"><span class="sr-only">気分で絞り込む</span><select id="moodFilter"><option value="all">すべての気分</option><option value="great">最高</option><option value="good">いい感じ</option><option value="calm">ふつう</option><option value="low">いまいち</option><option value="hard">しんどい</option></select></label>
+        <label class="select-wrap"><span class="sr-only">表示順</span><select id="sortOrder"><option value="newest">新しい順</option><option value="oldest">古い順</option></select></label>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="entries" id="entries" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-mark" aria-hidden="true">✳</div><h3 id="emptyTitle">まだ今日のページはまっさら。</h3><p id="emptyCopy">ひとことから始めてみよう。うまく書かなくても大丈夫。</p><button class="button button-dark" id="emptyWrite" type="button">最初の日記を書く</button></div>
+    </section>
+
+    <section class="editor" id="editor" aria-labelledby="editorTitle" hidden>
+      <div class="editor-header"><div><h2 id="editorTitle">今日のことを書こう</h2><p>あなたのペースで。あとで書き直してもOK。</p></div><button class="close-editor" id="closeEditor" type="button" aria-label="日記フォームを閉じる">×</button></div>
+      <form id="entryForm">
+        <div class="form-top"><label class="field date-field">日付<input id="entryDate" type="date" required></label><fieldset class="field mood-field"><legend>今日の気分</legend><div class="mood-options" id="moodOptions"></div></fieldset></div>
+        <label class="field">今日のタイトル<input id="entryTitle" type="text" maxlength="70" placeholder="例：帰り道に見た夕焼け" required></label>
+        <label class="field">どんなことがあった？ <span class="optional">書けたらでOK</span><textarea id="entryBody" rows="4" maxlength="1200" placeholder="小さなことでも、覚えておきたいことでも。"></textarea></label>
+        <div class="form-bottom"><span class="form-feedback" id="formFeedback" role="status"></span><div class="form-actions"><button class="button button-quiet" id="cancelEntry" type="button">キャンセル</button><button class="button button-bright" type="submit" id="saveEntry">日記を保存する</button></div></div>
+      </form>
+    </section>
+
+    <section class="local-note" aria-label="記録について"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.8c0 3.7-2.5 6.1-6 7.7-3.5-1.6-6-4-6-7.7V5l6-2.5Z"/><path d="m7 10 2 2 4-4"/></svg><p><strong>日記はあなたのもの。</strong> 記録はこのブラウザーの中に保存され、どこにも送信されません。ブラウザーのデータを消すと日記も消えます。</p><button class="text-button" id="exportData" type="button">バックアップを書き出す</button><label class="text-button import-button">読み込む<input id="importData" type="file" accept="application/json,.json" hidden></label></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 24c6-15 13-15 19-3 3 7 6 8 8 3"/><path d="M7 30c7-9 11-9 16-1 3 4 7 3 11-2"/><circle cx="11" cy="14" r="3"/></svg></span><span>DAYTRACE<span class="brand-dot">.</span></span></a><span>ひとつずつ、今日のかけらを。</span><span class="footer-year">YOUR DAYS, YOURS ALONE</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
